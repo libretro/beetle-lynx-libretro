@@ -216,6 +216,14 @@ void CloseGame(void)
 }
 
 static uint8 *chee;
+void SoundSetup(double rate)
+{
+ lynxie->mMikie->mikbuf.set_sample_rate(rate ? rate : 44100, 60);
+ lynxie->mMikie->mikbuf.clock_rate((long int)(16000000 / 4));
+ lynxie->mMikie->mikbuf.bass_freq(60);
+ lynxie->mMikie->miksynth.volume(0.50);
+}
+
 void Emulate(EmulateSpecStruct *espec)
 {
  espec->DisplayRect.x = 0;
@@ -224,12 +232,7 @@ void Emulate(EmulateSpecStruct *espec)
  espec->DisplayRect.h = 102;
 
  if(espec->SoundFormatChanged)
- {
-  lynxie->mMikie->mikbuf.set_sample_rate(espec->SoundRate ? espec->SoundRate : 44100, 60);
-  lynxie->mMikie->mikbuf.clock_rate((long int)(16000000 / 4));
-  lynxie->mMikie->mikbuf.bass_freq(60);
-  lynxie->mMikie->miksynth.volume(0.50);
- }
+  SoundSetup(espec->SoundRate);
 
  uint16 butt_data = chee[0] | (chee[1] << 8);
 

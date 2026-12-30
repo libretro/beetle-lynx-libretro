@@ -80,6 +80,16 @@ void CSusie::Reset(void)
 
 	// Reset ALL variables
 
+	mLineType=0;
+	mLineShiftRegCount=0;
+	mLineShiftReg=0;
+	mLineRepeatCount=0;
+	mLinePixel=0;
+	mLinePacketBitsLeft=0;
+	mCollision=0;
+	mLineBaseAddress=0;
+	mLineCollisionAddress=0;
+
 	mTMPADR.Val16=0;
 	mTILTACUM.Val16=0;
 	mHOFF.Val16=0;

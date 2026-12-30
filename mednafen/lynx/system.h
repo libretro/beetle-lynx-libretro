@@ -213,6 +213,7 @@ extern bool LynxLineDrawn[256];
 void Load(MDFNFILE *fp, const char *bios_path);
 void CloseGame(void);
 void Emulate(EmulateSpecStruct *espec);
+void SoundSetup(double rate);
 void SetInput(unsigned port, const char *type, uint8 *ptr);
 int StateAction(StateMem *sm, const unsigned load, const bool data_only);
 void DoSimpleCommand(int cmd);
